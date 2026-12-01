@@ -17,7 +17,6 @@ import { isSummary, timeBlocks, getTimeBlock, timeBlockIdsOf, slotsOf, feeds, bu
 
 /** Format minutes since midnight → '09:00'. */
 export const formatTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
-export const formatTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 export const formatClock = (min) => {
   const h = Math.floor(min / 60), m = min % 60;
   const ampm = h >= 12 ? 'PM' : 'AM';
