@@ -10,37 +10,13 @@
 // schedule is, so moving a task or logging four hours against it re-lays the
 // week without anything to keep in step.
 
-import { makeCalendar, toDay, fromDay, weekday } from './calendar.js';
+import { makeCalendar, toDay, fromDay, weekday, BLOCK_CHOICES, GAP_CHOICES, CAP_CHOICES, LOAD_CHOICES, DEFAULT_AGENDA, parseTime } from './calendar.js';
 import { isRoutine } from './routines.js';
 import { focusOf, makeFocus } from './focus.js';
 import { isSummary, timeBlocks, getTimeBlock, timeBlockIdsOf, slotsOf, feeds, bufferOf, getResource, identityOf, pinsOf, eventsOf, eventPieces, URGENCIES, urgencyOf, attentionOf } from './model.js';
 
-/** The block sizes a task can be cut into, in hours. */
-export const BLOCK_CHOICES = [0.5, 1, 1.5, 2, 4];
-/** A plan's defaults, which a task inherits until it says otherwise. */
-export const DEFAULT_AGENDA = { blockHours: 1, from: '09:00', to: '17:00', timeBlockId: 'tb_any', gapMinutes: 0, assumedLoad: 100, dailyCap: 0 };
-/** Breathing room between one block and the next, in minutes. */
-export const GAP_CHOICES = [0, 5, 10, 15, 30];
-/**
- * How much of a day a task uses when it does not say how many hours it takes.
- *
- * Duration is how long a task is open; work is how much of that time goes into
- * it. They are not the same thing, and assuming they were is what filled every
- * hour of every day: a five-day design task claimed forty hours and left no
- * room for anything else. Unless a task states its work, the calendar now
- * assumes it uses this share of each day.
- */
-export const LOAD_CHOICES = [25, 50, 75, 100];
-/** The most planned work the calendar will put in one person's day, in hours. */
-/** A day's limit in hours; 0 is none — the schedule's hours are filled, as Motion fills them. */
-export const CAP_CHOICES = [0, 2, 4, 6, 8, 12];
-
-export const parseTime = (s) => {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim());
-  if (!m) return null;
-  const min = +m[1] * 60 + +m[2];
-  return min >= 0 && min <= 24 * 60 ? min : null;
-};
+/** Format minutes since midnight → '09:00'. */
+export const formatTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 export const formatTime = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 export const formatClock = (min) => {
   const h = Math.floor(min / 60), m = min % 60;

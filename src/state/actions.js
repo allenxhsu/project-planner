@@ -2,7 +2,8 @@
 
 import { store, set, commit, tryCommit, emit } from './store.js';
 import * as agendaModule from '../model/agenda.js';
-import { FOCUS_CHOICES, cleanFocus } from '../model/focus.js';
+import { BLOCK_CHOICES, GAP_CHOICES, CAP_CHOICES, LOAD_CHOICES, DEFAULT_AGENDA, FOCUS_CHOICES } from '../model/calendar.js';
+import { cleanFocus } from '../model/focus.js';
 import { hosted } from '../host.js';
 import { insertTask as insertTaskRaw, removeTasks, indentTasks, outdentTasks, moveTask, linkChain, unlinkAll, link, unlink, taskIndex, descendants, setTaskField, setFinish, isSummary, getTask, addResource, personResource, removeResource, setResourceField, assign, unassign, setStage, addStage, renameStage, removeStage, moveStage, setStageDone, addTimesheet, removeTimesheet, setTimesheetField, breakIntoSubtasks, isSummary as isSummaryAt, addFeed, removeFeed, setFeedField, setFeedEvents, feeds, getFeed, setPhaseField, removePhase, movePhase, getPhase, phases, cleanField, fieldsOf, getField, removeField, setFieldValue, getResource, setPin, removePin, clearPins, phaseOf, pinsOf, stopWork, saveEvent, removeEvent, addComment, spawnRoutines, takeTasks, putTasks, moduleFromSummary, addModuleTasks, setSummaryStage } from '../model/model.js';
 import { workspaceNow } from './sync.js';
@@ -889,7 +890,7 @@ export function setProjectInfo(patch) {
 export function setAgenda(patch) {
   return attempt('Working hours', (p) => {
     const next = { blockHours: 1, ...(p.agenda || {}), ...patch };
-    const { BLOCK_CHOICES, GAP_CHOICES, LOAD_CHOICES, CAP_CHOICES, DEFAULT_AGENDA } = agendaModule;
+    // BLOCK_CHOICES, GAP_CHOICES, LOAD_CHOICES, CAP_CHOICES, DEFAULT_AGENDA all imported from calendar.js
     if (!BLOCK_CHOICES.includes(+next.blockHours)) throw new Error(`A block is one of ${BLOCK_CHOICES.join(', ')} hours.`);
     const gap = +(next.gapMinutes ?? 0);
     if (!GAP_CHOICES.includes(gap)) throw new Error(`A gap is one of ${GAP_CHOICES.join(', ')} minutes.`);

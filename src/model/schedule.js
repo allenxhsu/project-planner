@@ -6,7 +6,7 @@
 // task under it. Nothing here is stored: it is recomputed from the plan.
 
 import { makeCalendar, toDay, fromDay } from './calendar.js';
-import { LOAD_CHOICES, DEFAULT_AGENDA } from './agenda.js';
+import { LOAD_CHOICES, DEFAULT_AGENDA } from './calendar.js';
 import { dependencyGraph, topoOrder, isSummary, childrenOf, ancestors, wbsCodes, parentIndex, spentOn } from './model.js';
 
 /**

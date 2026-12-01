@@ -86,3 +86,32 @@ export function parseDuration(text, hoursPerDay = 8) {
   return Math.round(days * 100) / 100;
 }
 export const formatDuration = (days) => (days % 1 ? `${Math.round(days * 100) / 100}d` : `${days}d`);
+
+// ---- Constants and helpers extracted from model.js / agenda.js to break circular deps ----
+
+export const BLOCK_CHOICES = [0.5, 1, 1.5, 2, 4];
+export const GAP_CHOICES = [0, 15, 30, 60];
+export const LOAD_CHOICES = [25, 50, 75, 100];
+export const CAP_CHOICES = [0, 4, 8, 12];
+
+export const DEFAULT_AGENDA = {
+  blockHours: 1,
+  from: '09:00',
+  to: '17:00',
+  timeBlockId: 'tb_any',
+  gapMinutes: 0,
+  assumedLoad: 100,
+  dailyCap: 0,
+};
+
+export const FOCUS_CHOICES = [0, 1, 2, 3, 4, 5, 6];
+
+/** Parse '09:00' or '9:00' → minutes since midnight; null on failure. */
+export const parseTime = (s) => {
+  const m = String(s ?? '').match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return null;
+  const h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+  return h * 60 + min;
+};

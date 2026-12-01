@@ -7,7 +7,7 @@
 
 import { uid } from '../util.js';
 import { DEFAULT_CALENDAR, parseDuration, isoValid, toDay, fromDay, makeCalendar, today as localToday } from './calendar.js';
-import { BLOCK_CHOICES, parseTime } from './agenda.js';
+import { BLOCK_CHOICES, parseTime } from './calendar.js';
 import { cleanRepeat, dueOccurrences, describeRepeat } from './routines.js';
 import { stageKeyOf, cleanModule, moduleTag } from './processes.js';
 

@@ -24,7 +24,7 @@ import { agendaRecord, sameDay } from '../model/dayplan.js';
 import { computeSchedule } from '../model/schedule.js';
 import { freshCopy } from '../model/setup.js';
 import { slotsOf } from '../model/model.js';
-import { parseTime } from '../model/agenda.js';
+import { parseTime } from '../model/calendar.js';
 import { readProfile } from '../io/profile.js';
 import { OP_TYPE, pendingOps, applyOps, applyToRecord } from '../model/flowops.js';
 
